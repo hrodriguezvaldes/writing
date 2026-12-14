@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence Was Never the Point</title>
+<meta name="description" content="Why human expression still matters when machines can create. An essay by Hector Rodriguez Valdes.">
+<meta name="author" content="Hector Rodriguez Valdes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Every rule is scoped to .essay, so this block can sit inside an existing site
+   without changing anything else on the page. Remove the two dark-mode blocks
+   if your site is always light. */
+.essay {
+  --bg: #fbfcfd;
+  --surface: #eef2f6;
+  --fg: #1a2430;
+  --muted: #536171;
+  --rule: #d6dde5;
+  --accent: #1c5a86;
+  --font-head: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "EB Garamond", Garamond, "Adobe Garamond Pro", "Cormorant Garamond", Georgia, serif;
+  --measure: 41rem;
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  line-height: 1.55;
+  padding: 3.5rem 20px 5rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (prefers-color-scheme: dark) {
+  .essay:not([data-theme="light"]) {
+    --bg: #12171d;
+    --surface: #1b232c;
+    --fg: #e3e8ee;
+    --muted: #9ba8b6;
+    --rule: #2d3743;
+    --accent: #84bce3;
+    color-scheme: dark;
+  }
+}
+.essay[data-theme="dark"] {
+  --bg: #12171d;
+  --surface: #1b232c;
+  --fg: #e3e8ee;
+  --muted: #9ba8b6;
+  --rule: #2d3743;
+  --accent: #84bce3;
+  color-scheme: dark;
+}
+.essay *, .essay *::before, .essay *::after { box-sizing: border-box; }
+.essay .page { max-width: var(--measure); margin-inline: auto; }
+
+/* Header */
+.essay .kicker {
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+.essay h1 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--fg);
+  margin: 0;
+}
+.essay .standfirst {
+  font-size: clamp(1.25rem, 3.4vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--muted);
+  text-wrap: balance;
+  margin: 1rem 0 0;
+}
+.essay .byline {
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+  margin: 1.25rem 0 0;
+}
+
+/* Contents */
+.essay .contents {
+  margin: 2.75rem 0 0;
+  padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--surface);
+  border-radius: 6px;
+  font-family: var(--font-head);
+}
+.essay .contents h2 {
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+}
+.essay .contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+.essay .contents li { padding: 0; }
+.essay .contents a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+  text-decoration: none;
+}
+.essay .contents a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.essay a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Article text */
+.essay article { margin-top: 2.5rem; }
+.essay article section { scroll-margin-top: 1.5rem; }
+.essay article h2 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.8vw, 2.15rem);
+  line-height: 1.18;
+  text-wrap: balance;
+  color: var(--fg);
+  margin: 3.5rem 0 1.1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.essay article p { margin: 0 0 1.25rem; }
+.essay article p, .essay article li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+.essay article p:last-child { margin-bottom: 0; }
+.essay article p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Nozick's thought experiment, set apart from the argument around it */
+.essay blockquote.thought {
+  margin: 1.75rem 0;
+  padding: 1.2rem 1.45rem;
+  background: var(--surface);
+  border-radius: 6px;
+  font-style: italic;
+  color: var(--fg);
+}
+.essay blockquote.thought p {
+  margin: 0;
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* References: APA hanging indent, left-aligned */
+.essay .refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+.essay .refs li {
+  padding-left: 2em;
+  text-indent: -2em;
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  overflow-wrap: anywhere;
+}
+.essay .refs a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 30rem) {
+  .essay { font-size: 1.25rem; padding: 2.25rem 16px 4rem; }
+  .essay .contents { padding: 1.1rem 1.15rem 1.2rem; }
+  .essay blockquote.thought { padding: 1rem 1.1rem; }
+}
+
+/* Only applies when this file is opened on its own */
+html, body { margin: 0; }
+body { background: #fbfcfd; }
+@media (prefers-color-scheme: dark) { body { background: #12171d; } }
+</style>
+</head>
+<body>
+
+<!-- ESSAY START: copy from here to ESSAY END (plus the <style> block and font link above) to embed in another page -->
+<div class="essay">
+  <div class="page">
+    <header>
+      <p class="kicker">Essay</p>
+      <h1>Intelligence Was Never the Point</h1>
+      <p class="standfirst">Why human expression still matters when machines can create</p>
+      <p class="byline">Hector Rodriguez Valdes</p>
+    </header>
+
+    <nav class="contents" aria-labelledby="contents-heading">
+      <h2 id="contents-heading">In this essay</h2>
+        <ol>
+          <li><a href="#who">Does it matter who created it?</a></li>
+          <li><a href="#doing">Doing, not just experiencing</a></li>
+          <li><a href="#theseus">The artist of Theseus</a></li>
+          <li><a href="#inside">From the inside</a></li>
+          <li><a href="#advantage">When intelligence is no longer our advantage</a></li>
+          <li><a href="#keep">What we should keep doing ourselves</a></li>
+          <li><a href="#leave">What we leave within others</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+    </nav>
+
+    <article>
+    <section id="intro">
+      <p>In mid-2025, an indie rock band called The Velvet Sundown attracted nearly a million monthly listeners on Spotify within weeks of its first releases. Its songs appeared on playlists and in people’s recommendations. Then it became clear what many had suspected: there was no band of human performers behind the music. The project confirmed that its music and fictional identity had been created using artificial intelligence (AI) under human creative direction (Hiatt, 2025). Some listeners felt deceived. But beyond the question of deception, what, if anything, had they lost? The songs didn’t change after the revelation. If someone had enjoyed them, that enjoyment was real.</p>
+      <p>I have always been drawn to creative work: visual art when I was younger, photography, and now writing and problem-solving. Sometimes creating feels like being pulled into another dimension, a state psychologists call flow. Something similar can happen when we listen to music or stand in front of a painting. A particular combination of words, sounds or images can move us in ways that are hard to put into words. These are human experiences. I can’t know for certain what other beings experience, and I don’t want to claim that only humans can be absorbed or moved like this. But I know what it is like for me as a human.</p>
+      <p>Machines can now produce many of the things that evoke these experiences. AI can compose music, generate artwork and write stories with remarkable sophistication; the line between human and machine-made work is blurring faster than most of us expected. So, imagine a future in which we simply cannot tell the difference. Would it still matter whether a human made the music that moves us, or the story that brings us to tears?</p>
+      <p>I believe it would. I have come to the conclusion that what matters here is not creativity as such. Machines can clearly be creative, producing work that is new, surprising and valuable. Some argue that they merely recombine existing work, but we do something similar: everything I read, hear and discuss shapes what I go on to make. What a machine cannot do is express a human life as its own lived experience. It can help us express our lives, and perhaps one day it may express a life of its own. But these are different things. What I want to defend here is the distinctive <em>value of human expression.</em></p>
+      <p>I want to distinguish between two closely related forms of expression. The first is <em>expression to others</em>: what we communicate through a song, a film, a story or a few words on a card. The second is <em>expression in living</em>: how we exercise our autonomy in what we choose to pursue, what we find meaningful and how we engage with the world, whether anyone is watching or not. Choosing to learn an instrument, climb a mountain or care for someone need not be intended as a message to anyone, yet it says something about us. Through such choices, we both express who we are and shape who we become. Creativity appears in both forms, and both matter well beyond the arts. They help us see what we ought to value about being human, and what we should and should not hand over to increasingly intelligent machines. And if machines can match or surpass our intelligence, we need to be clear about what, in our own lives, intelligence was ever for.</p>
+    </section>
+
+    <section id="who">
+      <h2>Does it matter who created it?</h2>
+      <p>Imagine listening to two equally moving pieces of music. Both are beautiful; both stir similar emotions. Then you are told that a person composed one and an AI generated the other. For many of us, I suspect, that knowledge would change how we perceive each piece. Not because the emotion we felt listening to the machine-made piece was less real. It wasn’t. And not because machines cannot produce sophisticated or original work. Rather, when we engage with human expression, part of what we value is the chance to connect with another person. When a song about grief moves us, it isn’t only the arrangement of sounds. It may also be the recognition that another person has found a way to express something we ourselves could not. The artist need not have experienced the particular loss they portray; they may draw on empathy, imagination or their understanding of other people’s lives. What we encounter is another human perspective.</p>
+      <p>A study by Wu and Holmes (2026) found that music labelled as AI-composed prompted fewer and less engaging imagined narratives than music labelled as human-composed, regardless of its actual origin. It’s easy to dismiss this as bias, but I think it points to something more interesting: part of what we seek in creative work may be exactly that encounter with another perspective on the world. To be fair, this does not apply to everything; much of what we enjoy works perfectly well without us knowing or caring who made it. My claim is narrower. When we engage with a work as expression, as someone telling us something, its human origin is part of what we are responding to. And expression need not be artistic at all. Think of a handwritten card from a loved one, however imperfect, or a wedding toast that goes on a little too long. An AI could write a more polished version of either. But if the words no longer expressed the individual’s feelings and perspective, something of their value would be lost. What makes them matter is the person behind the words.</p>
+      <p>There is a difference between being moved by something and being moved by someone. But why should that difference matter, if the experience itself is just as powerful?</p>
+    </section>
+
+    <section id="doing">
+      <h2>Doing, not just experiencing</h2>
+      <p>So far, I have looked at expression from the audience’s side. The philosopher Robert Nozick (1974) offers a way to see the other side: what we express about ourselves through what we do. He asked us to consider what he called the experience machine.</p>
+      <blockquote class="thought">
+      <p>Imagine a machine that could give you any experience you wanted: great achievements, deep friendships, adventure, discovery, happiness. Once connected, you would not know you were in a machine. Everything would feel completely real. Would you plug in for life?</p>
+      </blockquote>
+      <p>Nozick suggested that we have good reasons to refuse. For one, we want to actually do things, not just feel like we’re doing them. We care about who we become. And we want contact with reality, not a simulation of it. Consider listening to your child play the piano. Part of what makes it meaningful is knowing what went into it: the practice, the frustration, the small breakthroughs. The performance also expresses who your child is becoming: their persistence, their taste, the way they play a piece slightly differently from anyone else. Now imagine an AI produced an acoustically identical performance and you were told your child was playing. You might feel exactly the same. Yet something important would be missing, because the achievement you believed you were witnessing would not have happened. And if the machine had replaced the practice altogether, your child would have lost something too: the chance to grow through it.</p>
+      <p>The same holds beyond the arts. When we go kayaking early in the morning or spend time with people we love, we value our actual engagement with the world and the people in it: connection, not the illusion of it. As machines get better at producing experiences indistinguishable from real human contact, this distinction matters more. Reproducing the effects of human expression is not the same as reproducing the human reality that gives it meaning.</p>
+    </section>
+
+    <section id="theseus">
+      <h2>The artist of Theseus</h2>
+      <p>Things get more complicated when people use AI in their own creative work. At what point does a work stop being a human creation? The ancient puzzle of the Ship of Theseus asks whether a ship whose planks are replaced one by one, until none of the originals remains, is still the same ship (Plutarch, <em>Life of Theseus</em>, section 23). Consider how this might apply to creative work. Imagine a filmmaker who gradually hands parts of their work to AI: first the editing, then the dialogue, music and visual effects. Eventually they no longer touch a camera at all. However, the filmmaker still develops the concept, directs the system, judges its suggestions and decides how the story should be told. Has the filmmaker stopped being creative? I don’t think so. Think of photography. A photographer doesn’t make the mountains or arrange the clouds, yet the photograph is still theirs: they chose where to stand, what to frame, when to press the shutter and whether the result was worth showing. AI can be a means of human expression in the same way.</p>
+      <p>Now take the experiment one step further. Suppose the filmmaker hands over not only production but also the decisions about which stories to tell, why, and how. The system creates and publishes films on its own. The project still owes its existence to a human decision. But does each film express anything of the filmmaker’s life? This is the distinction I think matters most. There is a difference between <em>human causal involvement</em> (setting a process in motion) and <em>human expressive involvement</em> (saying something of yourself through it). The question is not how much of the work a machine has done. It is whether the work still carries a human perspective. The extent of human expressive involvement will vary, and it will often be difficult to establish. But a tool can carry human expression without being the one expressing it.</p>
+      <p>Human expression can also reside in the meaning we give to something we did not create. Imagine that an AI generates an image that captures something I have been feeling for years but have struggled to articulate. I choose to share it with someone to communicate that feeling. We do something similar when we share a song or film with someone we love. We did not compose the song or make the film, but the act of sharing it is ours. The authorship of an artefact and the authorship of an expressive act are not necessarily the same thing.</p>
+    </section>
+
+    <section id="inside">
+      <h2>From the inside</h2>
+      <p>In 1974, the philosopher Thomas Nagel published an influential essay called “What Is It Like to Be a Bat?” However much we learn about a bat’s physiology and echolocation, he argued, we cannot know what it is like to experience the world as a bat does, from the inside. I can imagine hanging upside down in the dark, but that is me imagining being a bat, not the bat being itself. The same applies to AI. A machine might know more about human psychology than any of us, predict our behaviour and describe our emotions better than we can. But understanding human experience from the outside is not the same as living it from the inside. When we value a work as expression, it is that inside view, someone’s actual life and perspective, that we find meaningful.</p>
+      <p>Of course, being human does not give me direct access to another human’s experience. Our lives are shaped by different bodies, histories, cultures and circumstances. But there is much we share: our vulnerability, our dependence on others, our relationships and our mortality. This shared humanity makes recognition possible, even when our experiences differ profoundly. Through expression, we can encounter something of another person’s life and sometimes find something of ourselves in it.</p>
+      <p>This is not a claim of human superiority. There is no reason to think humans are the most intelligent or creative beings that could ever exist. I don’t rule out that AI might one day have its own forms of experience and expression. If it does, those experiences need not mirror ours, and their significance would not diminish ours. Only humans know what it is like to be human, just as only those beings would know what it is like to be them.</p>
+    </section>
+
+    <section id="advantage">
+      <h2>When intelligence is no longer our advantage</h2>
+      <p>We have become accustomed to measuring our worth through what we produce. From childhood, we are assessed, ranked and compared. As adults, we often associate success with our intellectual abilities, professional achievements and economic contributions. What happens when machines become much better than us at the intellectual work we have traditionally valued? One response is to defend the tasks where humans still win. I think this misses the point. If our worth depends on outperforming other forms of intelligence, it rests on very shaky ground.</p>
+      <p>Perhaps one of the most painful lessons AI will teach us is that we have mistaken the means through which we pursue a meaningful life for the things that make our lives meaningful. Intelligence, knowledge and achievement matter enormously. But they were never the point. They cannot be the foundation of our worth as human beings. The activities through which we pursue meaning also go well beyond art. Science, mathematics, philosophy, architecture and the development of new ideas are all deeply creative, and they show how people see the world. What matters is not whether humans keep producing the most sophisticated results, but that these activities let us explore, express ourselves, interpret and make sense of our existence.</p>
+      <p>Consider climbing a mountain. If the goal were only to reach the summit, a helicopter would be far more efficient. But the helicopter does not simply eliminate the effort; it eliminates the very experience the climber sought. And why climb in the first place? Perhaps I am curious about the world, want to challenge myself or simply want to spend time with someone I care about. My choice expresses something I value, even if I have no intention of communicating it to anyone, and as I climb, I may discover things about myself that change what I value. Not every action is freely chosen, and not everything we do expresses what matters to us in the same way. But where we exercise our autonomy, our actions can be both expressions of who we are and part of the process of becoming someone.</p>
+      <p>We shouldn’t value human expression because it might be the last place we can compete with machines. We should value it because its worth never depended on winning that competition.</p>
+    </section>
+
+    <section id="keep">
+      <h2>What we should keep doing ourselves</h2>
+      <p>These ideas also bear on how much authority we should hand to increasingly capable machines. In my previous essay, <a href="https://philpapers.org/rec/RODHWR" target="_blank" rel="noopener"><em>How We Race to the Frontier Matters</em></a>, I argued that greater capability alone does not justify greater autonomy for AI; autonomy should grow with evidence of moral judgement. Here I want to add something. Even if AI demonstrated extraordinary intellectual and moral competence, there may be activities where replacing human participation would remove part of what makes them worthwhile. I am more than happy for machines to optimise production lines, analyse vast datasets or calculate the likely outcomes before I make a decision. I am far more cautious where lived experience, relationships and human participation are part of the point of the activity. Delegation can itself be an exercise of autonomy. The question is whether, in a particular activity, we use machines to extend our agency or give up opportunities to exercise it in ways we have reason to value.</p>
+      <p>Education is the clearest case for me. AI may soon explain concepts, design pedagogically sound learning activities, ensure consistency across subjects and spot gaps in understanding better than any human teacher. But education is as much about forming identities, building relationships, developing a sense of belonging and learning from other people’s experiences as it is about acquiring knowledge. Learning is itself a form of expression, as students find their voice and work out what they think. For many of the students I work with, what often makes the difference is not a clearer explanation but a person who believes they belong there. If we remove human participation entirely, we risk removing some of the most valuable aspects of education.</p>
+      <p>Imagine an organisation using AI to tell employees their positions have been made redundant. The system might deliver the news with greater sensitivity, clarity and apparent empathy than some managers could. But the purpose of that conversation is not simply to communicate a decision. It is also an opportunity for those responsible for the decision to acknowledge its impact on another person’s life, listen to their concerns and take responsibility for what has been decided. AI could help prepare for that conversation, but delegating it entirely would risk letting those responsible avoid an important part of their moral responsibility. What matters here is not only how effectively the decision is communicated, but also what we owe to one another as human beings.</p>
+      <p>None of this means humans always decide better. We can be biased and mistaken, and AI can help us see that. But superior competence is not enough to justify every form of delegation. Where human participation is part of what makes an activity valuable, replacing it needs a stronger reason than “the machine does it better”. If machines can make everything more efficient, we must decide which experiences we should not optimise out of our lives. Before asking whether AI can help us reach a goal, we should ask what makes that goal worth pursuing.</p>
+    </section>
+
+    <section id="leave">
+      <h2>What we leave within others</h2>
+      <p>I am genuinely excited by AI and its potential to reason beyond our abilities, help us solve mathematical problems unsolved for centuries, and perhaps develop forms of experience we have yet to comprehend. However, I am also increasingly aware of how uncertain the coming years are. Many of the things we have traditionally used to establish our identities and measure our achievements may no longer distinguish us from the machines we have created. Perhaps that will be painful. But perhaps it will also help us recognise something we should have understood all along.</p>
+      <p>When I reflect on what makes my own life meaningful, I think less about what I have produced or achieved and more about the relationships I have built, the experiences I have shared, and the impact I have had on those around me. Our accomplishments can enrich our lives and the lives of others, but they are not the ultimate measure of our worth. Nor should we simply replace productivity with creativity as a new measure of human worth. This, in the end, is why human expression matters: it is how we live our lives and share them with one another.</p>
+      <p>So we should keep painting, writing, composing, photographing, discovering and creating. Not because machines can’t, but because doing these things is one way we experience the world, discover who we are and connect with others. Let machines become extraordinary thinkers and stretch the limits of what we understand. Let them develop their own forms of expression, if that becomes possible. Their achievements need not diminish ours.</p>
+      <p>We cannot know exactly what the future holds, or even be certain of the impact we will have on others. But we can take responsibility for how we treat the people whose lives intersect with ours. I have come to think that our most meaningful legacy lies in what we leave within others.</p>
+      <p>Only humans know what it is like to be human. And there is something deeply valuable in sharing what that feels like.</p>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ul class="refs">
+        <li>Hiatt, B. (2025). AI ‘band’ The Velvet Sundown officially confirm they’re AI — and a ‘provocation’. Rolling Stone. <a href="https://au.rollingstone.com/music/music-news/ai-band-the-velvet-sundown-confirm-ai-79519/" target="_blank" rel="noopener">https://au.rollingstone.com/music/music-news/ai-band-the-velvet-sundown-confirm-ai-79519/</a></li>
+        <li>Nagel, T. (1974). What is it like to be a bat? <em>The Philosophical Review, 83</em>(4), 435–450. <a href="https://doi.org/10.2307/2183914" target="_blank" rel="noopener">https://doi.org/10.2307/2183914</a></li>
+        <li>Nozick, R. (1974). <em>Anarchy, state, and utopia</em>. Basic Books.</li>
+        <li>Plutarch. <em>Life of Theseus</em>, section 23.</li>
+        <li>Rodriguez Valdes, H. (2026). How we race to the frontier matters: Why AI needs moral judgement, not just greater capability. <em>PhilArchive</em>. <a href="https://philpapers.org/rec/RODHWR" target="_blank" rel="noopener">https://philpapers.org/rec/RODHWR</a></li>
+        <li>Wu, S. H., &amp; Holmes, K. J. (2026). Is there a “mind” behind the music? Attributing music to AI can suppress narrative meaning-making. <em>Cognitive Research: Principles and Implications, 11</em>, Article 19. <a href="https://doi.org/10.1186/s41235-026-00715-z" target="_blank" rel="noopener">https://doi.org/10.1186/s41235-026-00715-z</a></li>
+      </ul>
+    </section>
+    </article>
+  </div>
+</div>
+<!-- ESSAY END -->
+
+</body>
+</html>
